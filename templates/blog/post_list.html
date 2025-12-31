@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <style>
+       body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+            margin-bottom: 30px;
+        }
+
+        .top-actions {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .top-actions a {
+            display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        padding: 12px 22px;
+        border-radius: 30px;
+        color: white;
+
+        margin: 0 15px;
+
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 14px rgba(168, 107, 79, 0.15);
+        }
+    .top-actions a:first-child {
+        background: linear-gradient(135deg, #ab715eff, #0056b3);
+    }
+        .top-actions a:last-child {
+            background: #af7364ff;
+        }
+
+        .post-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(130, 88, 88, 0.08);
+        }
+
+        .post-card h2 a {
+            color: #5571b8ff;
+            text-decoration: none;
+        }
+
+        .post-card h2 a:hover {
+            color: #5571b8ff;
+            text-decoration: underline;
+        }
+
+        .meta {
+            font-size: 13px;
+            color: #ab6c56ff;
+            margin-bottom: 10px;
+        }
+
+        .view-btn {
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        .view-btn:hover {
+            color: #5c9bdfff;
+        }
+    </style>
+</head>
+<body>
+
+
+<!-- 🔹 TOP BUTTONS -->
+
+<div class="top-actions">
+
+    <a href="{% url 'post_create' %}">➕ Add New Post</a> 
+
+    <a href="{% url 'signup' %}">➕ Add New Author/User</a>
+
+</div>
+
+<h1> All Posts </h1>
+
+{% for post in posts %}
+
+    <!-- ✅ POST TITLE CLICKABLE (DETAIL PAGE) -->
+    <h3>
+        <a href="{% url 'post_detail' post.slug %}">
+            {{ post.title }}
+        </a>
+    </h3>
+
+
+{% empty %}
+    <p>No posts available.</p>
+{% endfor %}
+
+</body>
+</html>

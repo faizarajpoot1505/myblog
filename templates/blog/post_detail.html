@@ -1,0 +1,45 @@
+<h2>
+    <a href="{% url 'post_detail' post.slug %}">
+        {{ post.title }}
+    </a>
+</h2>
+
+
+<h1>{{ post.title }}</h1>
+
+<p>{{ post.content|safe }}</p>
+
+<p>
+    Author: {{ post.author.username }} |
+    Likes: {{ post.likes.count }}
+</p>
+
+<hr>
+
+<h3>Comments</h3>
+
+{% for comment in post.comments.all %}
+    <p>
+        <b>{{ comment.author.username }}</b>:
+        {{ comment.content }}
+    </p>
+{% empty %}
+    <p>No comments yet</p>
+{% endfor %}
+
+<hr>
+
+{% if user.is_authenticated %}
+<h3>Add Comment</h3>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit</button>
+</form>
+
+<a href="{% url 'post_list' %}">← Back to posts</a>
+
+{% else %}
+<p><a href="{% url 'login' %}">Login to add a comment</a></p>
+{% endif %}
