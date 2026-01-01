@@ -14,15 +14,33 @@
     Likes: {{ post.likes.count }}
 </p>
 
+<form method="post" action="{% url 'like_post' post.slug %}">
+    {% csrf_token %}
+    <button type="submit">
+        {% if liked %}
+            ❤️ Unlike
+        {% else %}
+            🤍 Like
+        {% endif %}
+    </button>
+</form>
+
 <hr>
 
 <h3>Comments</h3>
 
 {% for comment in post.comments.all %}
     <p>
-        <b>{{ comment.author.username }}</b>:
+        <b>
+            {% if comment.author %}
+                {{ comment.author.username }}
+            {% else %}
+                Anonymous
+            {% endif %}
+        </b> :
         {{ comment.content }}
     </p>
+
 {% empty %}
     <p>No comments yet</p>
 {% endfor %}
@@ -38,8 +56,10 @@
     <button type="submit">Submit</button>
 </form>
 
-<a href="{% url 'post_list' %}">← Back to posts</a>
-
 {% else %}
 <p><a href="{% url 'login' %}">Login to add a comment</a></p>
 {% endif %}
+
+<br>
+
+<a href="{% url 'post_list' %}">← Back to posts</a>

@@ -7,23 +7,19 @@ from django.utils.text import slugify
 
 
 class Post(models.Model):
-    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='posts'
+    )
     title = models.CharField(max_length=200)
     slug = models.SlugField(unique=True, blank=True)
     content = RichTextField()
     created_at = models.DateTimeField(auto_now_add=True)
-    tags = TaggableManager()
-    author = models.ForeignKey(
-        User,
-        on_delete=models.CASCADE,
-        related_name='posts'   
-    )
+    tags = TaggableManager(blank=True)
 
-    likes = models.ManyToManyField(
-        User,
-        blank=True,
-        related_name='liked_posts'  
-    )
+    # simple counter (session based likes)
+    likes_count = models.PositiveIntegerField(default=0)
 
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -36,19 +32,17 @@ class Post(models.Model):
 
 class Comment(models.Model):
     post = models.ForeignKey(
-        'Post',
+        Post,
         on_delete=models.CASCADE,
         related_name='comments'
     )
-
     author = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
-        null=True,        
-        blank=True,       
+        null=True,
+        blank=True,
         related_name='comments'
     )
-
     content = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
 
