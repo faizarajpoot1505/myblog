@@ -17,9 +17,10 @@ class Post(models.Model):
     content = RichTextField()
     created_at = models.DateTimeField(auto_now_add=True)
     tags = TaggableManager(blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     # simple counter (session based likes)
-    likes_count = models.PositiveIntegerField(default=0)
+    likes = models.ManyToManyField(settings.AUTH_USER_MODEL, blank=True, related_name='liked_posts')
 
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -37,11 +38,8 @@ class Comment(models.Model):
         related_name='comments'
     )
     author = models.ForeignKey(
-        User,
-        on_delete=models.CASCADE,
-        null=True,
-        blank=True,
-        related_name='comments'
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE
     )
     content = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
